@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein Depot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Mein Depot</h1>
+    <div class="top-actions">
+      <button type="button" class="btn ghost" id="btn-export">Export</button>
+      <label class="btn ghost" for="file-import">Import</label>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Investments -->
+    <section id="inv" aria-labelledby="inv-h">
+      <div class="section-head">
+        <h2 id="inv-h">Meine Investments</h2>
+        <button type="button" class="btn primary" id="btn-add">+ Position</button>
+      </div>
+      <p class="hint">Kurse in Euro manuell eintragen (z. B. aus der Trade-Republic-App). Ein automatischer Abruf ist nicht eingebaut, siehe README.</p>
+      <div class="positions" id="positions"></div>
+      <p class="empty" id="empty">Noch keine Positionen. Füge deine erste Aktie über „+ Position“ hinzu oder importiere eine JSON-Datei.</p>
+    </section>
+
+    <!-- 2. Gewinn und Verlust -->
+    <section id="pl" aria-labelledby="pl-h">
+      <h2 id="pl-h">Gewinn und Verlust</h2>
+      <div class="tiles">
+        <div class="tile"><span class="label">Depotwert</span><span class="num big" id="t-value">–</span></div>
+        <div class="tile"><span class="label">Investiert</span><span class="num big" id="t-invested">–</span></div>
+        <div class="tile"><span class="label">Gewinn / Verlust</span><span class="num big" id="t-pl">–</span></div>
+        <div class="tile"><span class="label">Entwicklung</span><span class="num big" id="t-pct">–</span></div>
+      </div>
+      <ul class="pl-list" id="pl-list"></ul>
+    </section>
+
+    <!-- 3. Vorgeschlagene Aktivität -->
+    <section id="act" aria-labelledby="act-h">
+      <h2 id="act-h">Vorgeschlagene Aktivität</h2>
+      <p class="disclaimer"><strong>Unverbindlich und automatisch erzeugt.</strong> Die Einschätzungen sind einfache Regeln, die nur deine eingetragenen Daten nutzen (Kaufkurs, Kurs, Depotanteil). Sie enthalten keine Marktdaten, keine Unternehmensanalyse und sind keine Anlageberatung.</p>
+      <ul class="act-list" id="act-list"></ul>
+      <details class="rules">
+        <summary>Welche Regeln gelten?</summary>
+        <ul id="rules-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <form id="frm" method="dialog" novalidate>
+      <h3 id="dlg-title">Position hinzufügen</h3>
+      <label>Aktienname<input name="name" required autocomplete="off"></label>
+      <div class="row">
+        <label>Ticker<input name="ticker" required autocomplete="off"></label>
+        <label>ISIN <small>(optional)</small><input name="isin" autocomplete="off" maxlength="12"></label>
+      </div>
+      <div class="row">
+        <label>Stückzahl<input name="qty" inputmode="decimal" required></label>
+        <label>Kaufkurs (€)<input name="buyPrice" inputmode="decimal" required></label>
+      </div>
+      <div class="row">
+        <label>Kaufdatum<input name="buyDate" type="date" required></label>
+        <label>Aktueller Kurs (€)<input name="price" inputmode="decimal" required></label>
+      </div>
+      <p class="error" id="frm-error" role="alert"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="btn-cancel">Abbrechen</button>
+        <button type="submit" class="btn primary" value="save">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
